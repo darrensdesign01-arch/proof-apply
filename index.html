@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Detect asset loading errors (likely due to a new deployment with new hashes)
+      // We place this at the very top of the head to catch errors from any following assets
+      window.addEventListener('error', function(e) {
+        var target = e.target || e.srcElement;
+        var isAsset = target.tagName === 'SCRIPT' || target.tagName === 'LINK';
+        if (isAsset && !window.__isReloading) {
+          window.__isReloading = true;
+          console.warn('Asset failed to load. Attempting to refresh the application to fetch the latest version...');
+          // Small delay to avoid infinite loops if the server is actually down
+          setTimeout(function() {
+            window.location.reload(true);
+          }, 1500);
+        }
+      }, true);
+    </script>
+    <title>Proof Apply | Immutable Job Application Tracking</title>
+    <meta name="description" content="Secure, immutable tracking for unemployment compliance. Automated job search logging." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body style="background-color: #0a0a0a;">
+    <div id="root">
+      <div style="min-h-screen; display: flex; align-items: center; justify-center; height: 100vh; color: #10b981; font-family: monospace; text-transform: uppercase; letter-spacing: 0.2em;">
+        Loading Proof Apply...
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

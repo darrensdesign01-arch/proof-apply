@@ -1,0 +1,90 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Core identity and compliance settings for a sovereign explorer.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "picture": { "type": "string", "format": "uri" },
+        "displayName": { "type": "string" },
+        "provider": { "type": "string" },
+        "complianceRequirements": {
+          "type": "object",
+          "properties": {
+            "setupComplete": { "type": "boolean" },
+            "workRequirements": { "type": "string" },
+            "state": { "type": "string" },
+            "program": { "type": "string" }
+          }
+        },
+        "subscription": {
+          "type": "object",
+          "properties": {
+            "plan": { "type": "string", "enum": ["free", "trial", "pro"] },
+            "status": { "type": "string", "enum": ["active", "inactive", "canceled"] }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "profileComplete": { "type": "boolean" }
+      },
+      "required": ["id", "email", "name"]
+    },
+    "Application": {
+      "title": "Job Application Audit Trail",
+      "description": "An indisputable record of a job application attempt.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "company": { "type": "string" },
+        "position": { "type": "string" },
+        "url": { "type": "string", "format": "uri" },
+        "status": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "hash": { "type": "string" },
+        "locked": { "type": "boolean" },
+        "sessionLog": { "type": "array" }
+      }
+    },
+    "Favorite": {
+      "title": "Tracked Job",
+      "description": "A job listing saved for sovereign tracking.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "jobId": { "type": "string" },
+        "jobData": { "type": "object" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "insights": { "type": "object" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile data."
+    },
+    "/users/{userId}/applications/{appId}": {
+      "schema": "Application",
+      "description": "Audit trails for individual applications."
+    },
+    "/users/{userId}/todos/{todoId}": {
+      "schema": "object",
+      "description": "Compliance tasks for the user."
+    },
+    "/users/{userId}/audit_logs/{logId}": {
+      "schema": "object",
+      "description": "Secure system event logs."
+    },
+    "/favorites/{favId}": {
+      "schema": "Favorite",
+      "description": "Collection of tracked job listings."
+    }
+  }
+}

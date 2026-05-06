@@ -1,0 +1,7 @@
+{
+  "name": "Proof Apply",
+  "description": "Immutable job application tracking for unemployment compliance. Automated logging and audit-ready reporting.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
